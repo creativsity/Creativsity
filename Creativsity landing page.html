@@ -1,0 +1,1495 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creativsity | Digital Marketing Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      color: #ffffff;
+      background: #040404;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(66, 255, 190, 0.18), transparent 30%),
+        radial-gradient(circle at 82% 18%, rgba(127, 90, 240, 0.18), transparent 32%),
+        linear-gradient(180deg, #050505 0%, #0a0a0c 52%, #030303 100%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, black, transparent 78%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 50;
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(4, 4, 4, 0.72);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-inner {
+      width: min(1180px, calc(100% - 32px));
+      min-height: 54px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .logo {
+      grid-column: 2;
+      width: 120px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      overflow: visible;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav-actions {
+      grid-column: 3;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-actions a:not(.nav-btn) {
+      color: #b8b8c2;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-btn,
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      border-radius: 999px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .nav-btn {
+      min-height: 40px;
+      padding: 0 18px;
+      background: #ffffff;
+      color: #050505;
+      font-size: 13px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 142px 0 72px;
+      display: grid;
+      align-items: center;
+    }
+
+    .hero-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.82fr);
+      align-items: center;
+      gap: clamp(38px, 7vw, 88px);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 14px;
+      border: 1px solid rgba(120, 243, 206, 0.34);
+      border-radius: 999px;
+      background: rgba(120, 243, 206, 0.08);
+      color: #8df5d2;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 24px 0 0;
+      max-width: 760px;
+      font-size: clamp(44px, 6.4vw, 78px);
+      line-height: 1.02;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    h1 span {
+      color: #8df5d2;
+    }
+
+    .hero-text {
+      max-width: 620px;
+      margin: 26px 0 0;
+      color: #bdbdc8;
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 680px;
+      margin-top: 30px;
+    }
+
+    .hero-proof span {
+      min-height: 34px;
+      padding: 9px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      color: #bfc0ca;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .btn {
+      min-width: 168px;
+      padding: 0 26px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #35e7aa 0%, #7f5af0 100%);
+      box-shadow: 0 24px 58px rgba(53, 231, 170, 0.2);
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 520px;
+      display: grid;
+      place-items: center;
+    }
+
+    .growth-panel {
+      width: min(480px, 100%);
+      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      background:
+        radial-gradient(circle at 22% 10%, rgba(120, 243, 206, 0.18), transparent 34%),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.11), transparent 35%),
+        #050505;
+      box-shadow: 0 42px 120px rgba(0, 0, 0, 0.52);
+    }
+
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .panel-top span {
+      color: #a8a8b4;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .score {
+      display: grid;
+      place-items: center;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, #050505 56%, transparent 58%),
+        conic-gradient(#8df5d2 0 82%, rgba(255, 255, 255, 0.12) 82% 100%);
+      color: #ffffff;
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.08;
+      font-weight: 900;
+    }
+
+    .panel-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .panel-item {
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .panel-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+      font-weight: 900;
+    }
+
+    .panel-item-head span {
+      color: #8df5d2;
+    }
+
+    .bar {
+      height: 9px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #35e7aa, #7f5af0);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .mini-card {
+      min-height: 86px;
+      padding: 16px;
+      border-radius: 8px;
+      background: rgba(120, 243, 206, 0.08);
+      border: 1px solid rgba(120, 243, 206, 0.14);
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 24px;
+    }
+
+    .mini-card span {
+      display: block;
+      margin-top: 6px;
+      color: #a8a8b4;
+      font-size: 13px;
+    }
+
+    .stats {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat,
+    .service {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .stat {
+      padding: 24px;
+    }
+
+    .stat strong {
+      display: block;
+      min-height: 36px;
+      font-size: 36px;
+      line-height: 1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 10px;
+      color: #a9a9b4;
+      line-height: 1.4;
+    }
+
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: #8df5d2;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(36px, 5vw, 62px);
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .section-head p {
+      max-width: 430px;
+      margin: 0;
+      color: #ababB6;
+      line-height: 1.65;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .service {
+      min-height: 230px;
+      padding: 24px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .service:hover {
+      transform: translateY(-6px);
+      border-color: rgba(120, 243, 206, 0.35);
+    }
+
+    .service-number {
+      display: block;
+      color: #8df5d2;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+    }
+
+    .service h3 {
+      margin: 58px 0 12px;
+      font-size: 22px;
+    }
+
+    .service p {
+      margin: 0;
+      color: #aaaab5;
+      line-height: 1.58;
+    }
+
+    .split-section {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+      align-items: center;
+      gap: clamp(32px, 6vw, 76px);
+    }
+
+    .lead-copy {
+      max-width: 560px;
+    }
+
+    .lead-copy h2 {
+      margin-top: 0;
+    }
+
+    .lead-copy p {
+      margin: 20px 0 0;
+      color: #bdbdc8;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .growth-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .growth-item,
+    .process-step,
+    .fit-card {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .growth-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      padding: 18px;
+    }
+
+    .growth-item strong {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(141, 245, 210, 0.12);
+      color: #8df5d2;
+      font-size: 13px;
+    }
+
+    .growth-item h3,
+    .process-step h3,
+    .fit-card h3 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    .growth-item p,
+    .process-step p,
+    .fit-card p {
+      margin: 8px 0 0;
+      color: #aaaab5;
+      line-height: 1.6;
+    }
+
+    .control-room {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background:
+        linear-gradient(90deg, rgba(53, 231, 170, 0.08), transparent 42%),
+        linear-gradient(270deg, rgba(127, 90, 240, 0.08), transparent 42%);
+    }
+
+    .control-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: center;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .metric {
+      min-height: 112px;
+      padding: 18px;
+      border: 1px solid rgba(141, 245, 210, 0.16);
+      border-radius: 10px;
+      background: rgba(4, 4, 4, 0.42);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 10px;
+      color: #a9a9b4;
+      line-height: 1.45;
+    }
+
+    .channel-panel {
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      background: rgba(5, 5, 5, 0.72);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.42);
+    }
+
+    .channel-panel h3 {
+      margin: 0 0 20px;
+      font-size: 24px;
+    }
+
+    .channel-row {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .channel-row:first-of-type {
+      border-top: 0;
+    }
+
+    .channel-row span {
+      color: #c7c7d0;
+      font-weight: 800;
+    }
+
+    .channel-row em {
+      color: #8df5d2;
+      font-style: normal;
+      font-weight: 900;
+    }
+
+    .process-grid,
+    .fit-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .process-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .process-step {
+      min-height: 250px;
+      padding: 24px;
+    }
+
+    .process-step strong {
+      display: block;
+      margin-bottom: 48px;
+      color: #8df5d2;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+    }
+
+    .fit-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .fit-card {
+      padding: 24px;
+    }
+
+    .fit-card span {
+      display: block;
+      margin-top: 18px;
+      color: #8df5d2;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .cta {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto 70px;
+      padding: clamp(28px, 5vw, 44px);
+      border: 1px solid rgba(141, 245, 210, 0.22);
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 8% 18%, rgba(53, 231, 170, 0.16), transparent 26%),
+        radial-gradient(circle at 92% 12%, rgba(127, 90, 240, 0.14), transparent 28%),
+        linear-gradient(135deg, #09090b 0%, #050506 100%);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 30px;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.48);
+    }
+
+    .cta::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: min(720px, 82%);
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #8df5d2, #7f5af0, transparent);
+      transform: translateX(-50%);
+    }
+
+    .cta-kicker {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: #8df5d2;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .cta h2 {
+      max-width: 720px;
+      font-size: clamp(32px, 4.5vw, 54px);
+    }
+
+    .cta p {
+      max-width: 610px;
+      margin: 16px 0 0;
+      color: #d7d7df;
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .cta .btn {
+      background: linear-gradient(135deg, #35e7aa, #7f5af0);
+      color: #ffffff;
+      box-shadow: 0 20px 58px rgba(53, 231, 170, 0.18);
+    }
+
+    .cta-side {
+      min-width: 260px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      text-align: center;
+    }
+
+    .cta-side span {
+      display: block;
+      margin-bottom: 14px;
+      color: #a7a7b2;
+      font-weight: 700;
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      box-shadow: 0 18px 42px rgba(37, 211, 102, 0.26);
+    }
+
+    .footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+      padding: 42px 0 30px;
+      color: #b4b4be;
+    }
+
+    .footer-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr;
+      gap: 34px;
+    }
+
+    .footer-brand {
+      max-width: 390px;
+    }
+
+    .footer-logo {
+      width: 200px;
+      height: 78px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .footer-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .footer p {
+      margin: 0;
+      color: #9e9eaa;
+      line-height: 1.65;
+    }
+
+    .footer h3 {
+      margin: 0 0 16px;
+      color: #ffffff;
+      font-size: 15px;
+    }
+
+    .footer a,
+    .footer span {
+      display: block;
+      margin-top: 10px;
+      color: #a7a7b2;
+      font-size: 14px;
+    }
+
+    .footer-bottom {
+      width: min(1180px, calc(100% - 32px));
+      margin: 32px auto 0;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      color: #7d7d87;
+      font-size: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-text {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-proof {
+        justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-card {
+        min-height: 480px;
+      }
+
+      .split-section,
+      .control-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .lead-copy {
+        max-width: none;
+        text-align: center;
+      }
+
+      .lead-copy p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .process-grid,
+      .fit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .section-head {
+        display: block;
+        text-align: center;
+      }
+
+      .section-head p {
+        margin: 18px auto 0;
+      }
+
+      .services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-inner {
+        width: min(100% - 28px, 1180px);
+        min-height: 58px;
+        grid-template-columns: auto 1fr auto;
+        gap: 10px;
+      }
+
+      .logo {
+        grid-column: 1;
+        width: 106px;
+        height: 34px;
+      }
+
+      .nav-actions {
+        grid-column: 3;
+      }
+
+      .nav-actions a:not(.nav-btn) {
+        display: none;
+      }
+
+      .nav-btn {
+        min-height: 36px;
+        padding: 0 13px;
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 112px 0 52px;
+      }
+
+      .hero-inner,
+      .section-inner,
+      .stats,
+      .cta {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .badge {
+        min-height: auto;
+        padding: 9px 12px;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+      }
+
+      h1 {
+        font-size: clamp(34px, 10.5vw, 46px);
+        line-height: 1;
+      }
+
+      .hero-text {
+        font-size: 16px;
+        line-height: 1.62;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .btn {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .hero-proof {
+        gap: 8px;
+      }
+
+      .hero-proof span {
+        min-height: auto;
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+
+      .hero-card {
+        min-height: auto;
+        padding-top: 8px;
+      }
+
+      .growth-panel {
+        width: min(100%, 330px);
+        padding: 18px;
+      }
+
+      .panel-top {
+        align-items: flex-start;
+        padding-bottom: 18px;
+      }
+
+      .panel-title {
+        font-size: 25px;
+      }
+
+      .score {
+        width: 74px;
+        height: 74px;
+        font-size: 20px;
+        flex: 0 0 auto;
+      }
+
+      .mini-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats,
+      .services,
+      .process-grid,
+      .fit-grid,
+      .metric-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .split-section,
+      .control-panel {
+        gap: 24px;
+      }
+
+      .lead-copy p {
+        font-size: 16px;
+      }
+
+      .growth-item {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .growth-item strong {
+        margin: 0 auto;
+      }
+
+      .channel-panel {
+        padding: 18px;
+      }
+
+      .channel-row {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 8px;
+      }
+
+      .process-step {
+        min-height: auto;
+      }
+
+      .process-step strong {
+        margin-bottom: 34px;
+      }
+
+      .stat,
+      .service {
+        padding: 20px;
+      }
+
+      .service {
+        min-height: auto;
+      }
+
+      .service h3 {
+        margin-top: 34px;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .cta {
+        grid-template-columns: 1fr;
+        padding: 36px 20px;
+        margin-bottom: 58px;
+        text-align: center;
+      }
+
+      .cta p {
+        font-size: 16px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-side {
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .footer-logo {
+        width: 190px;
+        height: 74px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .footer-bottom {
+        display: block;
+      }
+
+      .footer-bottom span:last-child {
+        margin-top: 8px;
+      }
+
+      .whatsapp {
+        right: 14px;
+        bottom: 14px;
+        width: 50px;
+        height: 50px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .logo {
+        width: 96px;
+        height: 32px;
+      }
+
+      .nav-btn {
+        padding: 0 10px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="logo" href="#" aria-label="Creativsity home">
+        <img src="creativsity-logo-cropped.png" onerror="this.onerror=null;this.src='creativsity-logo.png';" alt="Creativsity logo" />
+      </a>
+
+      <div class="nav-actions">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#results">Results</a>
+        <a class="nav-btn" href="#audit">Free Strategy</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="badge">360 Degree Digital Marketing Agency</div>
+          <h1>Digital marketing that turns attention into <span>revenue.</span></h1>
+          <p class="hero-text">
+            Creativsity builds the full growth system: ads, SEO, social media, websites, funnels, automation, creative, and analytics working together.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#audit">Get Free Strategy</a>
+            <a class="btn btn-ghost" href="#services">Explore 360 Services</a>
+          </div>
+
+          <div class="hero-proof" aria-label="Digital marketing channels">
+            <span>Meta Ads</span>
+            <span>Google Ads</span>
+            <span>SEO</span>
+            <span>Websites</span>
+            <span>Automation</span>
+            <span>Analytics</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="growth-panel">
+            <div class="panel-top">
+              <div>
+                <span>360 Growth System</span>
+                <h2 class="panel-title">Omnichannel command center</h2>
+              </div>
+              <div class="score">96%</div>
+            </div>
+
+            <div class="panel-list">
+              <div class="panel-item">
+                <div class="panel-item-head">
+                  <strong>Lead Generation</strong>
+                  <span>Active</span>
+                </div>
+                <div class="bar"><div class="bar-fill" style="width: 94%;"></div></div>
+              </div>
+
+              <div class="panel-item">
+                <div class="panel-item-head">
+                  <strong>ROAS Tracking</strong>
+                  <span>Live</span>
+                </div>
+                <div class="bar"><div class="bar-fill" style="width: 88%;"></div></div>
+              </div>
+
+              <div class="mini-grid">
+                <div class="mini-card">
+                  <strong>8</strong>
+                  <span>Channels connected</span>
+                </div>
+                <div class="mini-card">
+                  <strong>30+</strong>
+                  <span>Creatives monthly</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Creativsity agency highlights">
+      <div class="stat">
+        <strong class="count-up" data-target="360">0</strong>
+        <span>Full-circle marketing from discovery to conversion and repeat sales.</span>
+      </div>
+      <div class="stat">
+        <strong class="count-up" data-target="8" data-suffix="+">0+</strong>
+        <span>Core growth channels aligned under one strategy and reporting system.</span>
+      </div>
+      <div class="stat">
+        <strong class="count-up" data-target="30" data-suffix="+">0+</strong>
+        <span>Creative angles, ad tests, and content ideas planned every month.</span>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">360 service ecosystem</span>
+            <h2>Everything your brand needs to grow online.</h2>
+          </div>
+          <p>One agency handling strategy, traffic, creative, websites, automation, and reporting so every channel works in the same direction.</p>
+        </div>
+
+        <div class="services">
+          <article class="service">
+            <span class="service-number">01</span>
+            <h3>Performance Marketing</h3>
+            <p>Meta ads, Google ads, campaign strategy, testing, tracking, and conversion-focused optimization.</p>
+          </article>
+
+          <article class="service">
+            <span class="service-number">02</span>
+            <h3>Social Media Management</h3>
+            <p>Content calendars, platform strategy, post design, captions, scheduling, and engagement systems.</p>
+          </article>
+
+          <article class="service">
+            <span class="service-number">03</span>
+            <h3>SEO & Website Growth</h3>
+            <p>Search visibility, landing pages, keyword planning, technical fixes, and lead-generation funnels.</p>
+          </article>
+
+          <article class="service">
+            <span class="service-number">04</span>
+            <h3>Branding & Creative</h3>
+            <p>Brand identity, ad creatives, motion visuals, marketing copy, offers, and campaign assets.</p>
+          </article>
+
+          <article class="service">
+            <span class="service-number">05</span>
+            <h3>Website & Landing Pages</h3>
+            <p>High-converting pages, offer sections, speed improvements, forms, tracking, and conversion structure.</p>
+          </article>
+
+          <article class="service">
+            <span class="service-number">06</span>
+            <h3>Email & WhatsApp Automation</h3>
+            <p>Lead nurturing, customer follow-ups, abandoned enquiry flows, broadcasts, and retention journeys.</p>
+          </article>
+
+          <article class="service">
+            <span class="service-number">07</span>
+            <h3>Content Production</h3>
+            <p>Short-form videos, static creatives, carousels, scripts, campaign hooks, and platform-ready assets.</p>
+          </article>
+
+          <article class="service">
+            <span class="service-number">08</span>
+            <h3>Analytics & CRO</h3>
+            <p>Dashboards, tracking pixels, funnel analysis, conversion audits, testing roadmaps, and weekly insights.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-inner split-section">
+        <div class="lead-copy">
+          <span class="section-kicker">Why 360 works</span>
+          <h2>No random posting. No disconnected ads.</h2>
+          <p>A proper digital growth system connects your message, offer, website, traffic, follow-up, and reporting. That is where scale starts to become predictable.</p>
+        </div>
+
+        <div class="growth-list">
+          <div class="growth-item">
+            <strong>01</strong>
+            <div>
+              <h3>One strategy for every channel</h3>
+              <p>Ads, SEO, social, website, and automation are planned around the same business goal.</p>
+            </div>
+          </div>
+
+          <div class="growth-item">
+            <strong>02</strong>
+            <div>
+              <h3>Creative built for conversion</h3>
+              <p>Every hook, visual, caption, and landing page section is built to move users closer to enquiry.</p>
+            </div>
+          </div>
+
+          <div class="growth-item">
+            <strong>03</strong>
+            <div>
+              <h3>Data decides the next move</h3>
+              <p>Weekly tracking shows what to scale, what to pause, and where the funnel is leaking.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section control-room" id="results">
+      <div class="section-inner control-panel">
+        <div class="lead-copy">
+          <span class="section-kicker">Growth control room</span>
+          <h2>See the whole funnel, not just likes.</h2>
+          <p>We track the numbers that matter: traffic quality, leads, cost per enquiry, conversion rate, ROAS, and channel contribution.</p>
+
+          <div class="metric-grid">
+            <div class="metric">
+              <strong>Lead Flow</strong>
+              <span>Campaigns optimized for enquiries and booked calls.</span>
+            </div>
+            <div class="metric">
+              <strong>ROAS</strong>
+              <span>Ad spend measured against revenue and pipeline value.</span>
+            </div>
+            <div class="metric">
+              <strong>CRO</strong>
+              <span>Landing page and funnel improvements tested continuously.</span>
+            </div>
+            <div class="metric">
+              <strong>Retention</strong>
+              <span>Follow-up automation to convert more existing leads.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="channel-panel">
+          <h3>Channel health snapshot</h3>
+          <div class="channel-row">
+            <span>Paid Ads</span>
+            <div class="bar"><div class="bar-fill" style="width: 91%;"></div></div>
+            <em>Scale</em>
+          </div>
+          <div class="channel-row">
+            <span>SEO</span>
+            <div class="bar"><div class="bar-fill" style="width: 76%;"></div></div>
+            <em>Build</em>
+          </div>
+          <div class="channel-row">
+            <span>Social</span>
+            <div class="bar"><div class="bar-fill" style="width: 84%;"></div></div>
+            <em>Active</em>
+          </div>
+          <div class="channel-row">
+            <span>Automation</span>
+            <div class="bar"><div class="bar-fill" style="width: 69%;"></div></div>
+            <em>Improve</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Execution system</span>
+            <h2>How we build momentum.</h2>
+          </div>
+          <p>A clean operating rhythm: understand the business, build the funnel, launch campaigns, then optimize every week.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <strong>STEP 01</strong>
+            <h3>Audit & positioning</h3>
+            <p>We review your offer, competitors, website, tracking, social presence, and current lead flow.</p>
+          </div>
+          <div class="process-step">
+            <strong>STEP 02</strong>
+            <h3>Growth architecture</h3>
+            <p>We map channels, landing pages, content themes, ad angles, tracking, and follow-up sequences.</p>
+          </div>
+          <div class="process-step">
+            <strong>STEP 03</strong>
+            <h3>Launch & test</h3>
+            <p>We launch campaigns, publish assets, test messages, and identify the channels with strongest signals.</p>
+          </div>
+          <div class="process-step">
+            <strong>STEP 04</strong>
+            <h3>Optimize & scale</h3>
+            <p>We improve creatives, budgets, pages, SEO, automation, and reporting until the funnel gets sharper.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Best fit</span>
+            <h2>Built for businesses ready to move faster.</h2>
+          </div>
+          <p>Whether you need more leads, stronger brand presence, or a complete digital engine, the system adapts to your market.</p>
+        </div>
+
+        <div class="fit-grid">
+          <div class="fit-card">
+            <h3>Local & service businesses</h3>
+            <p>Generate enquiries, improve Google presence, run targeted ads, and convert website visitors into calls.</p>
+            <span>Lead generation focus</span>
+          </div>
+          <div class="fit-card">
+            <h3>D2C & ecommerce brands</h3>
+            <p>Scale paid campaigns, improve creative testing, build retention flows, and track sales performance.</p>
+            <span>Revenue growth focus</span>
+          </div>
+          <div class="fit-card">
+            <h3>Startups & personal brands</h3>
+            <p>Launch positioning, content systems, landing pages, campaigns, and credibility assets from scratch.</p>
+            <span>Market entry focus</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="audit">
+      <div class="cta-copy">
+        <span class="cta-kicker">Free 360 growth strategy</span>
+        <h2>Ready to turn your digital presence into a growth machine?</h2>
+        <p>Send your brand details and we will map the fastest route to better traffic, stronger leads, and higher conversions.</p>
+      </div>
+
+      <div class="cta-side">
+        <a class="btn btn-primary" href="https://wa.me/917678368098">DM "GROWTH"</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="creativsity-logo-cropped.png" onerror="this.onerror=null;this.src='creativsity-logo.png';" alt="Creativsity logo" />
+        </div>
+        <p>Creativsity helps businesses grow online with paid ads, SEO, social media, branding, funnels, and conversion-focused creative.</p>
+      </div>
+
+      <div>
+        <h3>Services</h3>
+        <a href="#services">Performance Marketing</a>
+        <a href="#services">Social Media Management</a>
+        <a href="#services">SEO & Website Growth</a>
+        <a href="#services">Website & Automation</a>
+      </div>
+
+      <div>
+        <h3>Contact</h3>
+        <a href="https://wa.me/917678368098">WhatsApp</a>
+        <span>DM "GROWTH" for free strategy</span>
+        <span>Full-service digital marketing agency</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>(c) 2026 Creativsity. All rights reserved.</span>
+      <span>Digital marketing built for measurable growth.</span>
+    </div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/917678368098" aria-label="Chat on WhatsApp">WA</a>
+
+  <script>
+    const counters = document.querySelectorAll(".count-up");
+
+    function animateCounter(counter) {
+      const target = Number(counter.dataset.target || 0);
+      const suffix = counter.dataset.suffix || "";
+      const duration = 1400;
+      const startTime = performance.now();
+
+      function update(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.round(target * eased);
+        counter.textContent = `${value}${suffix}`;
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        }
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      counters.forEach((counter) => observer.observe(counter));
+    } else {
+      counters.forEach(animateCounter);
+    }
+  </script>
+</body>
+</html>
